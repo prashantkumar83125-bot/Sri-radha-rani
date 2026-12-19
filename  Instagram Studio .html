@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gemini x Instagram Studio Bridge</title>
+<meta name="claude:search" content="Content studio for Shri Radha Rani Stitching, a boutique women’s wear business. Generates Instagram captions, hashtag sets, reel shot lists and WhatsApp lines with Gemini or a mock mode, organizes post media, and dry-runs Instagram Graph API publish payloads. Similar to a social media scheduler or caption generator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f2f9;--card:#fff;--ink:#1e1b3a;--mut:#645f80;--line:#dcd8ea;--acc:#b3203a;--on:#fff;--tape:#f2b705;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13112b;--card:#1d1a3f;--ink:#eeecf8;--mut:#a9a4c6;--line:#38345f;--acc:#ff7a93;--on:#2a0610;--tape:#f2c94c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#13112b;--card:#1d1a3f;--ink:#eeecf8;--mut:#a9a4c6;--line:#38345f;--acc:#ff7a93;--on:#2a0610;--tape:#f2c94c;color-scheme:dark}
+*,::before,::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tape{height:12px;background:repeating-linear-gradient(90deg,#0007 0 1px,transparent 1px 8px),var(--tape)}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr)}
+#side{padding:16px;background:var(--card);border-right:2px dashed var(--acc)}
+#main{padding:16px;min-width:0;max-width:900px}
+.top{display:none;align-items:center;gap:10px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+@media(max-width:800px){.app{grid-template-columns:1fr}#side{display:none;border:0;border-bottom:2px dashed var(--acc)}#side.open{display:block}.top{display:flex}}
+h1{font-size:17px;margin:0;line-height:1.25}
+.shop{font:italic 16px Georgia,serif;color:var(--acc)}
+h2{font-size:15px;font-weight:650;margin:20px 0 8px}
+#side h2{font-size:13px;color:var(--mut);margin:18px 0 6px}
+.mut,small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:0 0 12px}
+.i{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+textarea.i{resize:vertical}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+.sw{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:0}
+.btn{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 12px}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{padding:10px 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);font:inherit;white-space:nowrap;cursor:pointer}
+.tab.on{color:var(--acc);border-bottom:2px dashed var(--acc);font-weight:650}
+.nav{display:flex;justify-content:space-between;width:100%;padding:9px 10px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.nav.on,.nav:hover{background:var(--bg)}
+.st{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 2px;font-size:13px}
+.b{display:inline-flex;gap:6px;align-items:center;padding:2px 9px;border:1px solid var(--line);border-radius:99px;font-size:12px;white-space:nowrap}
+.b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
+.ok{--c:#2e9d6a}.warn{--c:#d68a12}.err{--c:#d9483b}
+.msg{padding:9px 11px;border:1px solid var(--line);border-left:4px solid var(--c,#999);border-radius:6px;margin:8px 0;font-size:13px;background:var(--card)}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit}
+pre.j{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}
+.sl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px}.sl.on{border:2px dashed var(--acc)}
+.th{width:56px;height:56px;flex:none;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:var(--bg);cursor:pointer}
+.th img,.th video,.fr img,.fr video{width:100%;height:100%;object-fit:cover}
+.fr{position:relative;width:118px;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.ov{position:absolute;left:6px;right:6px;bottom:10%;text-align:center;color:#fff;font:700 11px/1.2 system-ui;text-shadow:0 1px 3px #000}
+.mo{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:20}
+.mo>div{background:var(--card);border-radius:8px;width:100%;max-width:620px;max-height:100%;overflow:auto;padding:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:99px;font-size:13px;z-index:30;max-width:90%}
+li{margin:0 0 6px}code{font-size:12px}
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<div class="top"><button class="btn" data-a="menu">Menu</button><b>Studio Bridge</b></div>
+<div class="app"><aside id="side"></aside><main id="main"></main></div>
+<div id="modal"></div><div id="toast" class="toast" hidden role="status"></div>
+<script>
+'use strict';
+const K='srr-studio-v1',GRAPH='https://graph.facebook.com/v24.0'; // set to a current Graph API version
+const PK=['tab','form','out','media','audio','pub','drafts','mock','model','wa','igUser'];
+const S={tab:'gen',side:0,lib:'',modal:'',busy:0,err:'',perr:'',plan:'',bk:'',bkmsg:'',sel:0,audio:'',mock:false,model:'gemini-2.5-flash',wa:'',igUser:'',out:null,media:[],drafts:[],form:{g:'stitched red kurta set',f:'',v:'festive',lang:'en',n:'',da:true},pub:{caption:'',type:'image',first:'',when:''},ss:{key:'',tok:''}};
+const blobs={},clip=[];let storeOK=true;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const V=k=>k.split('.').reduce((o,p)=>o?.[p],S),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],S)[l]=v};
+const key=()=>S.ss.key.trim(),live=()=>!S.mock&&!!key();
+const merge=d=>PK.forEach(k=>{if(d[k]!==undefined&&typeof d[k]==typeof S[k]&&Array.isArray(d[k])==Array.isArray(S[k]))S[k]=k=='form'||k=='pub'?{...S[k],...d[k]}:d[k]});
+try{merge(JSON.parse(localStorage.getItem(K)||'{}'));Object.assign(S.ss,JSON.parse(sessionStorage.getItem(K)||'{}'))}catch(e){storeOK=false}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){storeOK=false}};
+const sess=()=>{try{sessionStorage.setItem(K,JSON.stringify(S.ss))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)};
+async function copy(t){let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){ok=0}a.remove()}toast(ok?'Copied':'Copy was blocked. Select the text and copy it by hand.')}
+
+/* ===== Service 1: Gemini (mock when no key or Mock Mode is on) ===== */
+const LN={en:'English',hi:'Hindi (Devanagari script)',hn:'Hinglish (Hindi in Latin script)'};
+const buildPrompt=f=>`You are the social media copywriter for "Shri Radha Rani Stitching", a boutique women’s wear stitching studio in India.
+Garment: ${f.g}
+Fabric / work: ${f.f||'n/a'}
+Vibe: ${f.v}
+Language: ${LN[f.lang]}
+Photo notes: ${f.n||'none'}
+Write 3 distinct Instagram captions (scroll-stopping first line, one clear WhatsApp call to action), 3 hashtag sets (niche, local boutique, reach; 10-15 tags each), a 20-30 second Reel script as a shot list with on-screen text, and one WhatsApp CTA line.${f.da?' Act as a devil’s advocate: in "critique" give one blunt sentence per caption naming its weakest hook or CTA and a stronger first line.':''}
+Return ONLY JSON: {"captions":["","",""],"hashtags":[{"name":"","tags":"#a #b"}],"reel":{"hook":"","shots":[""]},"whatsapp":"","critique":[""]}`;
+async function generateWithGemini(apiKey,prompt,o={}){
+ if(o.mock||!apiKey){await new Promise(r=>setTimeout(r,500));return mockGenerate(o.form)}
+ // Live call. A key in browser code is visible to the browser's user: for production, proxy this through your backend.
+ const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(o.model||'gemini-2.5-flash')}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}})});
+ const j=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(j.error?.message||`Gemini returned error ${res.status}. Check the key and model name in Settings.`);
+ const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+ let d;try{d=JSON.parse(t.replace(/```json|```/g,'').trim())}catch(e){throw new Error('Gemini replied, but not as valid JSON. Press Generate again.')}
+ if(!Array.isArray(d.captions))throw new Error('Gemini’s reply had no captions. Press Generate again.');
+ return d}
+const T={en:{h:['Still deciding what to wear? ✨','{v} look, sorted.','Made to fit you, stitch by stitch.'],b:'Our {g}{f}, cut and finished by hand in our studio.',c:'Message us on WhatsApp to book your fitting 💬'},
+hi:{h:['आज क्या पहनें? ✨','{v} लुक, बिल्कुल तैयार।','आपके नाप का, टांके-टांके से सिला।'],b:'हमारा {g}{f}, स्टूडियो में हाथों से कटा और सिला हुआ।',c:'फिटिंग बुक करने के लिए WhatsApp करें 💬'},
+hn:{h:['Aaj kya pehnein? ✨','{v} look, ekdum ready.','Aapke naap ka, tanke-tanke se siya hua.'],b:'Hamara {g}{f}, studio mein haath se kata aur siya hua.',c:'Fitting book karne ke liye WhatsApp karein 💬'}};
+const VW={festive:['Festive','त्योहारी','Tyohaar'],bridal:['Bridal','दुल्हन','Dulhan'],everyday:['Everyday','रोज़ाना','Rozana']};
+const VT={festive:'#festivewear #festivevibes #diwalilook #ethnicoutfit',bridal:'#bridalwear #shaadiseason #weddingoutfit #bridaltrousseau',everyday:'#everydayethnic #comfortfashion #officewearindia #dailywear'};
+const slug=s=>{const x=s.toLowerCase().replace(/[^a-z0-9]/g,'');return x?'#'+x:'#ethnicwear'};
+function mockGenerate(f){const li={en:0,hi:1,hn:2}[f.lang]||0,t=T[f.lang]||T.en,fa=f.f?` (${f.f})`:'',fill=s=>s.replace('{v}',VW[f.v]?.[li]||f.v).replace('{g}',f.g).replace('{f}',fa),num=S.wa.replace(/\D/g,'')||'91XXXXXXXXXX',hook=fill(t.h[0]);
+ return{captions:t.h.map(h=>`${fill(h)}\n\n${fill(t.b)}\n\n${t.c}`),
+ hashtags:[{name:'Niche',tags:[slug(f.g),'#customstitching','#madetomeasure','#ladiestailor','#boutiquestitching'].join(' ')},{name:'Local boutique',tags:'#boutiquelife #handstitched #womenswearindia #indianethnicwear #ladiesboutique #stitchingservice'},{name:'Reach',tags:(VT[f.v]||'')+' #ootdindia #ethnicwear #fashionreels'}],
+ reel:{hook,shots:[`0–3s Hook: macro shot of ${f.f||'the fabric and finish'}. On-screen text: “${hook}”`,`3–8s Flat-lay of the ${f.g}${f.n?' ('+f.n+')':''}, then a slow zoom on stitching and trims`,'8–15s On-body: walk and twirl, show the fit at waist and sleeves','15–22s Detail cuts: neckline, hem, buttons or embroidery',`22–28s CTA card: “${t.c.replace(' 💬','')}”. Add trending audio in the Instagram app`]},
+ whatsapp:`${t.c} wa.me/${num}?text=${encodeURIComponent('Hi! I saw your '+f.g+' on Instagram')}`}}
+const weak=c=>{const h=c.split('\n')[0],r=[];if(h.length>110)r.push('The first line is long, so Instagram may cut it off.');if(/^(new|check|introducing|presenting)/i.test(h))r.push('Generic opener. Lead with a feeling or a detail.');if(!/[?!✨0-9]/.test(h))r.push('Nothing in the first line stops the scroll. Try a question, a number or an emotion.');if(!/whatsapp|dm|book|order/i.test(c))r.push('No clear call to action.');if(c.length>900)r.push('Very long. Trim to the strongest two or three lines.');return r.join(' ')||'Holds up. Still test one bolder first line.'};
+
+/* ===== Service 2: Instagram Graph API (dry run only) ===== */
+function prepareInstagramPublish(accessToken,igUserId,m){
+ /* BACKEND REQUIRED for real publishing. This function only builds the plan and sends nothing:
+    - OAuth login and long-lived token exchange use the Meta App Secret, so they run on your server. The token is never printed here.
+    - image_url / video_url must be PUBLIC https URLs on your storage or CDN (blob: and local files can’t work).
+    - Instagram has no schedule parameter: a server job calls media_publish at the chosen time. */
+ const id=igUserId||'{IG_USER_ID}',tok=accessToken?'<ACCESS_TOKEN: provided, keep it on your backend>':'<ACCESS_TOKEN from your backend OAuth flow>',base=`${GRAPH}/${id}`,
+ names=m.media.length?m.media.map(x=>x.name):[m.type=='reel'?'reel.mp4':'photo.jpg'],isV=n=>/\.(mp4|mov|m4v|webm)$/i.test(n),url=n=>`https://YOUR-PUBLIC-HOST.example/media/${encodeURIComponent(n)}`,P=o=>({access_token:tok,...o}),st=[],cid='{CONTAINER_ID}';
+ if(m.type=='carousel'){names.forEach((n,i)=>st.push({step:`create carousel item ${i+1}`,method:'POST',endpoint:`${base}/media`,params:P({is_carousel_item:true,...(isV(n)?{media_type:'VIDEO',video_url:url(n)}:{image_url:url(n)})})}));st.push({step:'create carousel container',method:'POST',endpoint:`${base}/media`,params:P({media_type:'CAROUSEL',children:names.map((_,i)=>`{CHILD_ID_${i+1}}`).join(','),caption:m.caption})})}
+ else if(m.type=='reel')st.push({step:'create reel container',method:'POST',endpoint:`${base}/media`,params:P({media_type:'REELS',video_url:url(names.find(isV)||names[0]),caption:m.caption,share_to_feed:true})});
+ else st.push({step:'create image container',method:'POST',endpoint:`${base}/media`,params:P({image_url:url(names[0]),caption:m.caption})});
+ if(m.type!='image')st.push({step:'poll until status_code is FINISHED',method:'GET',endpoint:`${GRAPH}/${cid}`,params:P({fields:'status_code'})});
+ st.push({step:'publish',method:'POST',endpoint:`${base}/media_publish`,params:P({creation_id:cid})});
+ if((m.first||'').trim())st.push({step:'first comment (after publish)',method:'POST',endpoint:`${GRAPH}/{MEDIA_ID}/comments`,params:P({message:m.first})});
+ const w=new Date(m.when);
+ return{dry_run:true,sent_to_instagram:false,scheduled_for_utc:w.getTime()?w.toISOString():null,
+ backend_required:['OAuth login and long-lived token exchange need the App Secret, so they must run on your server. Keep tokens server-side only.','image_url and video_url must be public HTTPS URLs on your own storage or CDN. Images should be JPEG; videos MP4 or MOV.','Instagram has no schedule parameter. Your server must call media_publish at scheduled_for_utc.','The first comment also needs the instagram_manage_comments permission, besides instagram_basic and instagram_content_publish.'],steps:st}}
+
+/* ===== Views ===== */
+const cp=t=>`data-a=copy data-n=${clip.push(t)-1}`,cb=t=>`<button class=btn ${cp(t)}>Copy</button>`,badge=(c,t)=>`<span class="b ${c}">${t}</span>`;
+const inp=(k,ph='',t='text')=>`<input class=i data-k="${k}" type=${t} placeholder="${esc(ph)}" value="${esc(V(k))}" autocomplete=off>`,
+ta=(k,ph='',r=3)=>`<textarea class=i data-k="${k}" rows=${r} placeholder="${esc(ph)}">${esc(V(k))}</textarea>`,
+sel=(k,o)=>`<select class=i data-k="${k}">${o.map(([v,l])=>`<option value=${v}${V(k)==v?' selected':''}>${l}</option>`).join('')}</select>`;
+const nv=(k,l,c)=>`<button class="nav${S.lib==k?' on':''}" data-a=lib data-v=${k}><span>${l}</span><span class=mut>${c}</span></button>`;
+const side=()=>{const n=r=>S.drafts.filter(d=>(d.type=='reel')==r).length;return `<h1>Gemini x Instagram Studio Bridge</h1><div class=shop>Shri Radha Rani Stitching</div><h2>Library</h2>${nv('post','Posts &amp; Carousels',n(0))}${nv('reel','Reels Drafts',n(1))}<h2>Connected Accounts</h2><div class=st>Gemini API ${live()?badge('ok','Live key set'):badge('warn','Mock mode')}</div><div class=st>Instagram Graph API ${S.igUser&&S.ss.tok?badge('warn','Dry run only'):badge('err','Not connected')}</div><h2>Settings</h2><button class=nav data-a=modal data-v=set>Keys &amp; settings</button>`};
+const capCard=(x,i,o)=>`<div class=card><pre>${esc(x)}</pre><div class=row style="margin-top:8px">${cb(x)}<button class=btn data-a=usecap data-i=${i}>Send to Publish Queue</button></div>${o.da?`<div class="msg warn"><b>Devil’s Advocate:</b> ${esc(o.critique?.[i]||weak(x))}</div>`:''}</div>`;
+const tagCard=(h,i)=>`<div class=card><b>${esc(h.name)}</b><pre>${esc(h.tags)}</pre><div class=row style="margin-top:8px">${cb(h.tags)}<button class=btn data-a=usetags data-i=${i}>Use as first comment</button></div></div>`;
+const out=o=>`<h2>Captions${o.mock?' (mock data)':''}</h2>${o.captions.map((x,i)=>capCard(x,i,o)).join('')}<h2>Hashtag sets</h2>${o.hashtags.map(tagCard).join('')}<h2>Reel script and shot list</h2><div class=card><b>Hook:</b> ${esc(o.reel.hook)}<ol>${o.reel.shots.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${cb(o.reel.hook+'\n'+o.reel.shots.join('\n'))}</div><h2>WhatsApp CTA line</h2><div class=card><pre>${esc(o.whatsapp)}</pre><div style="margin-top:8px">${cb(o.whatsapp)}</div></div>`;
+const vGen=()=>{const f=S.form;return `<div class=card><div class=g2><div><label>Garment type</label><input class=i list=gl data-k=form.g value="${esc(f.g)}"><datalist id=gl><option>stitched red kurta set<option>blouse<option>salwar suit<option>lehenga choli<option>anarkali</datalist></div><div><label>Vibe</label>${sel('form.v',[['festive','Festive'],['bridal','Bridal'],['everyday','Everyday comfort']])}</div><div><label>Language</label>${sel('form.lang',[['en','English'],['hi','Hindi'],['hn','Hinglish']])}</div></div>
+<label>Fabric and work details</label>${ta('form.f','e.g. pure cotton, zari border, hand embroidery',2)}<label>Product photo notes (optional)</label>${ta('form.n','e.g. red on a white backdrop, close-up of the sleeve work',2)}
+<div class=row style="margin-top:12px;justify-content:space-between"><label class=sw><input type=checkbox data-k=form.da ${f.da?'checked':''}> Devil’s Advocate (critique weak hooks)</label><button class="btn p" data-a=gen ${S.busy?'disabled':''}>${S.busy?'Generating…':'Generate content'}</button></div>
+<small>${live()?'Live: Gemini model '+esc(S.model):'Mock Mode: sample output, no network call'}</small></div>${S.err?`<div class="msg err">${esc(S.err)}</div>`:''}${S.out?out(S.out):'<p class=mut>Fill in the garment details and press Generate content to get captions, hashtags, a reel script and a WhatsApp line.</p>'}`};
+const mEl=x=>{const u=blobs[x.id];return u?(x.kind=='video'?`<video src="${u}#t=0.1" muted playsinline preload=metadata></video>`:`<img src="${u}" alt="">`):'<small>re-add file</small>'};
+const frame=(l,r,s)=>`<div style="text-align:center"><div class=fr style="aspect-ratio:${r}">${mEl(s)}<div class=ov>${esc(s.ov)}</div></div><small>${l}</small></div>`;
+const slide=(x,i,s)=>`<div class="sl${x==s?' on':''}"><div class=th data-a=sel data-i=${i}>${mEl(x)}</div><div style="flex:1;min-width:150px"><small>${i+1}. ${esc(x.name)}</small>${inp('media.'+i+'.ov','Text overlay, e.g. “Festive edit, from ₹1,499”')}</div><div class=row style="gap:4px"><button class=btn data-a=mv data-i=${i} data-d=-1 aria-label=Up>↑</button><button class=btn data-a=mv data-i=${i} data-d=1 aria-label=Down>↓</button><button class=btn data-a=rm data-i=${i} aria-label=Remove>✕</button></div></div>`;
+const vMedia=()=>{const m=S.media,s=m[S.sel]||m[0];return `<div class=card><label style="margin-top:0">Upload product photos or clips</label><input class=i type=file id=fi multiple accept="image/*,video/*"><small>Files stay in this browser tab, so previews disappear on reload. Names, order and notes are saved. Instagram needs public HTTPS URLs to publish, so keep the originals on your own storage.</small></div>`
++(m.length?`<div class=card><label style="margin-top:0">Crop preview of ${esc(s.name)}</label><div class=row style="justify-content:center;align-items:flex-end;gap:12px">${[['Feed 4:5','4/5'],['Reels 9:16','9/16'],['Grid 1:1','1/1']].map(([l,r])=>frame(l,r,s)).join('')}</div></div><div class=card><label style="margin-top:0">Slide order (first slide is the cover) and text-overlay notes</label>${m.map((x,i)=>slide(x,i,s)).join('')}</div>`:'<p class=mut>No media yet. Add photos or clips to preview each crop and reorder carousel slides.</p>')
++`<div class=card><label style="margin-top:0">Trending audio and song cue notes</label><div class="msg warn"><b>Manual step in the Instagram app.</b> The Graph API can’t attach licensed trending music. Pick the sound in Instagram’s editor before you publish.</div>${ta('audio','e.g. use the trending sound from 0:05 (check Reels, Trending) and keep it under the voiceover',3)}</div>`};
+const TY={image:'Image',carousel:'Carousel',reel:'Reel'};
+const drow=d=>`<div class="card row"><div style="flex:1;min-width:0"><b>${TY[d.type]||'Post'}</b> <small>${d.when?'Scheduled '+esc(String(d.when).replace('T',' ')):'Draft'}</small><div class=mut style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.caption)}</div></div><button class=btn data-a=load data-i=${d.i}>Open</button><button class=btn data-a=del data-i=${d.i} aria-label=Delete>✕</button></div>`;
+const vPub=()=>{const p=S.pub,L=S.drafts.map((d,i)=>({...d,i})).filter(d=>!S.lib||(d.type=='reel')==(S.lib=='reel'));return `<div class="msg warn">This browser-only app can’t publish for real. Instagram needs a backend for OAuth tokens and public media URLs. <a href=# data-a=modal data-v=setup>Read the setup notes</a></div>
+<div class=card><div class=g2><div><label>Post type</label>${sel('pub.type',[['image','Single Image'],['carousel','Carousel'],['reel','Reel']])}</div><div><label>Scheduled date and time</label><input class=i type=datetime-local data-k=pub.when value="${esc(p.when)}"></div></div>
+<label>Caption <span id=cc>${p.caption.length}/2200</span></label>${ta('pub.caption','Write or paste a caption',6)}<label>First comment (hashtags)</label>${ta('pub.first','#hashtags go here',3)}
+${S.perr?`<div class="msg err">${esc(S.perr)}</div>`:''}<div class=row style="margin-top:10px"><button class="btn p" data-a=dry>Test Payload / Dry Run</button><button class=btn data-a=savedraft>Save to queue</button><button class=btn data-a=newp>Clear form</button></div></div>
+${S.plan?`<div class=card><b>Dry run: nothing was sent to Instagram</b><pre class=j style="margin-top:8px">${esc(S.plan)}</pre><div style="margin-top:8px">${cb(S.plan)}</div></div>`:''}
+<h2>${S.lib=='reel'?'Reels drafts':S.lib?'Posts and carousels':'Saved queue'}</h2>${L.length?L.map(drow).join(''):'<p class=mut>Nothing saved yet. Press Save to queue to keep a post here.</p>'}`};
+const vSet=()=>`<h1>Settings</h1><label class=sw style="margin-top:10px"><input type=checkbox data-k=mock ${S.mock?'checked':''}> Force Mock Mode (it also turns on when no key is set)</label>
+<label>Gemini API key (kept for this tab’s session only, never saved or exported)</label>${inp('ss.key','Paste key','password')}<label>Gemini model</label>${inp('model')}
+<label>Instagram user ID</label>${inp('igUser','e.g. 17841400000000000')}<label>Instagram access token (session only, only labels the dry run)</label>${inp('ss.tok','Paste token','password')}
+<label>WhatsApp number for CTA links, with country code</label>${inp('wa','e.g. 919876543210')}
+<div class=row style="margin-top:14px"><button class=btn data-a=modal data-v=setup>Setup notes</button><button class=btn data-a=modal data-v=bk>Backup and restore</button></div>`;
+const vSetup=()=>`<h1>Setup notes</h1><ol>
+<li><b>Meta Developer App.</b> Create an app at developers.facebook.com, add Facebook Login and the Instagram product, and keep the App Secret on your server only.</li>
+<li><b>Accounts.</b> The Instagram account must be Professional (Business or Creator) and linked to a Facebook Page you manage.</li>
+<li><b>Permissions.</b> Request <code>instagram_basic</code> and <code>instagram_content_publish</code>. The first comment also needs <code>instagram_manage_comments</code>, and finding the linked account usually needs <code>pages_show_list</code>. Test with app roles first; public use needs App Review. Newer “Instagram Login” apps use <code>instagram_business_*</code> scopes instead.</li>
+<li><b>Publish flow.</b> Create a media container, wait for <code>FINISHED</code> on videos, call <code>media_publish</code>, then post the comment. The dry run shows each call.</li>
+<li><b>Why a backend.</b> The OAuth code and long-lived token exchange need the App Secret. Tokens shouldn’t sit in browser storage. Instagram downloads media from public HTTPS URLs, so blob: and local files fail. There is no schedule parameter, so a server job must call <code>media_publish</code> at the chosen time.</li>
+<li><b>Gemini key.</b> A key typed here is exposed to whoever uses this browser. For production, call Gemini from your backend or restrict the key.</li>
+<li><b>Trending audio.</b> The API can’t attach it. Add the sound in the Instagram app.</li></ol>`;
+const vBk=()=>`<h1>Backup and restore</h1><p class=mut>Keys and tokens are never included. Media files aren’t stored, only names, order and notes.</p><textarea class=i data-k=bk rows=10 placeholder="Press Export, or paste a backup here and press Import">${esc(S.bk)}</textarea>
+<div class=row style="margin:10px 0"><button class="btn p" data-a=bkexport>Export</button><button class=btn data-a=bkcopy>Copy</button><button class=btn data-a=bkdl>Download .json</button><button class=btn data-a=bkfile>Load file</button><button class=btn data-a=bkimport>Import</button></div>${S.bkmsg?`<div class=msg>${esc(S.bkmsg)}</div>`:''}<input type=file id=bf accept=".json,application/json" hidden>`;
+const modal=()=>`<div class=mo data-a=close><div>${S.modal=='set'?vSet():S.modal=='setup'?vSetup():vBk()}<p style="text-align:right;margin:12px 0 0"><button class=btn data-a=close>Close</button></p></div></div>`;
+const TABS=[['gen','AI Content Generator'],['media','Media &amp; Edit Queue'],['pub','Instagram Publish Queue']];
+function render(){clip.length=0;let h;try{h=({gen:vGen,media:vMedia,pub:vPub}[S.tab]||vGen)()}catch(e){h=`<div class="msg err">This tab couldn’t be displayed (${esc(e.message)}). Import a valid backup to restore it.</div>`}
+ $('#side').innerHTML=side();$('#side').className=S.side?'open':'';
+ $('#main').innerHTML=`<div class=tabs>${TABS.map(([k,l])=>`<button class="tab${S.tab==k?' on':''}" data-a=tab data-v=${k}>${l}</button>`).join('')}</div>${h}${storeOK?'':'<div class="msg err">Browser storage is unavailable, so changes won’t survive a reload. Use Backup and restore to keep your work.</div>'}`;
+ $('#modal').innerHTML=S.modal?modal():''}
+
+/* ===== Actions ===== */
+const A={
+menu(){S.side=!S.side},tab(d){S.tab=d.v},lib(d){S.lib=S.lib==d.v?'':d.v;S.tab='pub';S.side=0},modal(d){S.modal=d.v;S.bkmsg=''},close(){S.modal=''},sel(d){S.sel=+d.i},
+mv(d){const i=+d.i,j=i+ +d.d,m=S.media;if(j<0||j>=m.length)return;[m[i],m[j]]=[m[j],m[i]];S.sel=j},
+rm(d){const[x]=S.media.splice(d.i,1);URL.revokeObjectURL(blobs[x.id]);delete blobs[x.id];S.sel=0},
+usecap(d){S.pub.caption=S.out.captions[d.i];S.tab='pub';toast('Caption added to the Publish Queue')},
+usetags(d){S.pub.first=S.out.hashtags[d.i].tags;S.tab='pub';toast('Hashtags added as the first comment')},
+load(d){S.pub={...S.drafts[d.i]};S.perr=S.plan='';S.tab='pub'},del(d){S.drafts.splice(d.i,1)},
+newp(){S.pub={caption:'',type:'image',first:'',when:''};S.perr=S.plan=''},
+savedraft(){const p=S.pub;if(!p.caption.trim()){S.perr='Add a caption before saving.';return}S.perr='';const d={...p,id:p.id||Date.now()},i=S.drafts.findIndex(x=>x.id==d.id);S.pub.id=d.id;i<0?S.drafts.unshift(d):S.drafts[i]=d;toast('Saved to the queue')},
+dry(){const p=S.pub,e=[];if(!p.caption.trim())e.push('Add a caption.');if(p.caption.length>2200)e.push('The caption is over the 2,200-character limit.');if(p.type=='carousel'&&S.media.length<2)e.push('A carousel needs at least 2 slides. Add them in Media & Edit Queue.');S.perr=e.join(' ');S.plan=e.length?'':JSON.stringify(prepareInstagramPublish(S.ss.tok,S.igUser,{...p,media:S.media}),null,2)},
+async gen(){if(S.busy)return;const f={...S.form};if(!f.g.trim()){S.err='Enter a garment type first.';return}
+ S.busy=1;S.err='';render();
+ try{const d=await generateWithGemini(key(),buildPrompt(f),{mock:S.mock,form:f,model:S.model});
+  S.out={captions:d.captions.slice(0,3).map(String),hashtags:(d.hashtags||[]).map(h=>({name:String(h.name||'Set'),tags:Array.isArray(h.tags)?h.tags.join(' '):String(h.tags||'')})),reel:{hook:String(d.reel?.hook||''),shots:(d.reel?.shots||[]).map(String)},whatsapp:String(d.whatsapp||''),critique:Array.isArray(d.critique)?d.critique.map(String):[],da:f.da,mock:!live()};toast('Content ready')}
+ catch(e){S.err=e.message+(e instanceof TypeError?' The request never reached Gemini. Hosted previews block calls to other sites, so open this file locally or on your own site, or switch on Mock Mode.':'')}
+ S.busy=0},
+bkexport(){S.bk=JSON.stringify({app:'studio-bridge',version:1,exported_at:new Date().toISOString(),data:Object.fromEntries(PK.map(k=>[k,S[k]]))},null,2);S.bkmsg='Exported. Copy it or download the file.'},
+bkdl(){if(!S.bk)A.bkexport();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([S.bk],{type:'application/json'}));a.download='studio-bridge-backup.json';a.click();S.bkmsg='If no file downloaded, this viewer blocks downloads. Use Copy instead.'},
+bkimport(){try{const o=JSON.parse(S.bk),d=o.data||o;if(!d||typeof d!='object')throw 0;merge(d);S.err=S.perr=S.plan='';S.bkmsg='Imported.'}catch(e){S.bkmsg='Import failed. Paste a backup JSON that was exported from this app.'}}};
+const N={copy:d=>copy(clip[d.n]),bkcopy:()=>copy(S.bk),bkfile:()=>$('#bf').click()};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset,a=d.a;if(a=='close'&&e.target!==b)return;e.preventDefault();if(N[a])return N[a](d);await A[a]?.(d);save();render()});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const v=t.type=='checkbox'?t.checked:t.value;set(k,v);
+ if(k=='pub.caption')$('#cc').textContent=v.length+'/2200';
+ if(/^media\.\d+\.ov$/.test(k)&&k.split('.')[1]==S.sel)document.querySelectorAll('.fr .ov').forEach(n=>n.textContent=v);
+ k.startsWith('ss.')?sess():save()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id=='fi'){[...t.files].forEach(f=>{if(!/^(image|video)\//.test(f.type))return;const id=Math.random().toString(36).slice(2);blobs[id]=URL.createObjectURL(f);S.media.push({id,name:f.name,kind:f.type[0]=='v'?'video':'image',ov:''})});save();render()}
+ if(t.id=='bf'&&t.files[0]){const r=new FileReader();r.onload=()=>{S.bk=String(r.result);S.bkmsg='File loaded. Press Import to apply it.';render()};r.readAsText(t.files[0])}});
+render();
+</script>
+</body>
+</html>
